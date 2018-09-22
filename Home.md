@@ -16,11 +16,17 @@ Welcome to the learning-terraform wiki!
 ### Provider
 Provider refers to set of plugins required for interaction with APIs of infrastructure providers like AWS, GCP, Azure and others. When initialized, Terraform downloads plugins for all providers declared in configuration files. 
 
+```
+provider "<provider_name>" {
+<attribute_name> = "<value>"
+}
+```
+
 ### Resource
-Resource represents an infrastructure component to be managed. Resource types are specific to Providers.
+Resource represents an infrastructure component to be managed. Resource types are specific to Providers. A resource can be configured by specifying values for various attributes it supports. 
 
 ```
-resource <resource_type> <resource_name> {
+resource "<resource_type>" "<resource_name>" {
 <attribute_name> = "<value>"
 }
 ```
