@@ -12,9 +12,21 @@ Welcome to the learning-terraform wiki!
 - Terraform is distributed as binary package for all major platforms including Windows, macOS and Linux. Please download the relevant package from [this page](https://www.terraform.io/downloads.html). 
 - Unzip the download archive into a folder of choice and add this folder to PATH variable on your machine.
 
+## Key Concepts
+### Provider
+Provider refers to set of plugins required for interaction with APIs of infrastructure providers like AWS, GCP, Azure and others. When initialized, Terraform downloads plugins for all providers declared in configuration files. 
+
+### Resource
+Resource represents an infrastructure component to be managed. Resource types are specific to Providers.
+
+```
+resource <resource_type> <resource_name> {
+<attribute_name> = "<value>"
+}
+```
 
 ## Key Commands 
-|Command|Description |
+|Command|Description|
 |-------------|-------------|
 |terraform init|initializes terraform by downloading provider modules|
 |terraform apply|generates the execution plan and prompts for user input to proceed with execution|
