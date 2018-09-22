@@ -13,6 +13,7 @@ Welcome to the learning-terraform wiki!
 - Unzip the download archive into a folder of choice and add this folder to PATH variable on your machine.
 
 
+## Key Commands 
 |Command|Description |
 |-------------|-------------|
 |terraform init|initializes terraform by downloading provider modules|
