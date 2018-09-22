@@ -1,5 +1,18 @@
 Welcome to the learning-terraform wiki!
 
+## Introduction
+- Terraform is a tool to automate the creation and management of infrastructure resources like compute, storage and network by describing these resources in simple text based configuration files. The tool allows you to manage your **infrastructure as code**, which can be version controlled, reviewed and tested. This is highly desirable as setting up cloud infrastructure through web based portals is time consuming and error prone. 
+- Terraform supports many major cloud infrastructure vendors, including but not limited to Amazon Web Services, Google Cloud Platform and Microsoft Azure.
+- Terraform configuration files can be written in two formats
+  - Terraform format which is human readable and supports embedded comments. Configuration file names end with ".tf".  
+  - JSON format, configuration file names end with ".tf.json"
+- Terraform has a modular architecture, plugins can be developed to extend the functionality of the tool.
+
+## Installation
+- Terraform is distributed as binary package for all major platforms including Windows, macOS and Linux. Please download the relevant package from [this page](https://www.terraform.io/downloads.html). 
+- Unzip the download archive into a folder of choice and add this folder to PATH variable on your machine.
+
+
 |Command|Description |
 |-------------|-------------|
 |terraform init|initializes terraform by downloading provider modules|
