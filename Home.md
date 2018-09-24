@@ -46,6 +46,17 @@ variable "<variable_name>" {
 default = "<default_value>"
 }
 ```
+#### Assigning values to Input Variables
+1. Command-line flags
+```
+terraform apply -var '<variable_name>=<variable_value>'
+```
+2. From a file
+Format of file for variable values
+```
+<variable_name> = "<variable_value>"
+```
+
 ## Key Commands 
 |Command|Description|
 |-------------|-------------|
