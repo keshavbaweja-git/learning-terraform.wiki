@@ -9,10 +9,12 @@ Welcome to the learning-terraform wiki!
 - Terraform has a modular architecture, plugins can be developed to extend the functionality of the tool.
 
 ## Installation
-- Terraform is distributed as binary package for all major platforms including Windows, macOS and Linux. Please download the relevant package from [this page](https://www.terraform.io/downloads.html). 
+- Terraform is distributed as binary executable package for all major platforms including Windows, macOS and Linux. Please download the relevant package from [this page](https://www.terraform.io/downloads.html). 
 - Unzip the download archive into a folder of choice and add this folder to PATH variable on your machine.
 
 ## Key Concepts
+The code snippets below are in Terraform format.
+
 ### Provider
 Provider refers to set of plugins required for interaction with APIs of infrastructure providers like AWS, GCP, Azure and others. When initialized, Terraform downloads plugins for all providers declared in configuration files. 
 
@@ -30,6 +32,10 @@ resource "<resource_type>" "<resource_name>" {
 <attribute_name> = "<value>"
 }
 ```
+### Resource Dependencies
+Most of the resource types usually have dependencies on one or more other resources to function correctly. These dependencies can be implicit and be determined automatically by Terraform. For example, an Elastic IP address resource has a dependency on an AWS EC2 instance to which it is being assigned. In some scenarios, dependencies need to be explicitly specified in the configuration files. `depends_on` attribute should be used to explicitly specify dependencies.
+
+Terraform creates resources in order based on resource dependency graph. 
 
 ## Key Commands 
 |Command|Description|
@@ -38,4 +44,4 @@ resource "<resource_type>" "<resource_name>" {
 |terraform apply|generates the execution plan and prompts for user input to proceed with execution|
 |terraform show|shows the current state maintained in terraform.tfstate, terraform.tfstate stores the current state of the infrastructure with resource ids that allow it to manage the lifecycle of the resources|
 |terraform destroy|destroys all the resources, it behaves as if all resources have been removed from the configuration file|
-|terraform graph \| dot -Tsvg > graph.svg|generates a visual representation of either a configuration or execution plan. The output is in the DOT format, which can be used by GraphViz to generate charts|
+|terraform graph \| dot -Tsvg > graph.svg|generates a visual representation of either a configuration or execution plan. The output is in the DOT format, which can be used by GraphViz to generate charts. this command requires GraphViz to be installed on your machine|
