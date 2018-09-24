@@ -46,16 +46,46 @@ variable "<variable_name>" {
 default = "<default_value>"
 }
 ```
+#### Input Variables Types
+1. String
+2. List
+```
+variable "zones" {
+default = ["ap-southeast-1", "ap-southeast-2"]
+}
+```
+3. Map
+```
+variable "num_of_subnets" {
+default = {
+"ap-southeast-1" = "2"
+"ap-southeast-2" = "1"
+}
+}
+```
+
 #### Assigning values to Input Variables
-1. Command-line flags
+1. Command-line flag
 ```
 terraform apply -var '<variable_name>=<variable_value>'
 ```
 2. From a file
+Terraform automatically reads input variable values from all files which are named `terraform.tfvars` or where file name matches the pattern `*.auto.tfvars`. 
 Format of file for variable values
 ```
 <variable_name> = "<variable_value>"
 ```
+Files holding input variables can also be explicitly defined on Terraform command line and these files don't have to follow naming convention specified above. They will be automatically read by Terraform if they did!. This allows sensitive information to be maintained off version control.
+`terraform apply -var-file="secret.tfvars"`
+
+3. Environment Variable
+For Terraform to read an input variable value for a variable named <variable_name> from an environment variable, define an environment variable with name as TF_VAR_<variable_name>
+
+4. Default Value
+Input variables can have a default value specified in the Terraform configuration file.
+
+5. Console Input
+`terraform apply` will prompt user to enter values of input variables interactively if they have been left unspecified. This is only applicable for input variables of type String.
 
 ## Key Commands 
 |Command|Description|
