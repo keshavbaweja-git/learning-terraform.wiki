@@ -37,6 +37,15 @@ Most of the resource types usually have dependencies on one or more other resour
 
 Terraform creates resources in order based on resource dependency graph. 
 
+### Input Variables
+Terraform configuration files can be parameterized by using Input Variables. 
+
+#### Defining Input Variables
+```
+variable "<variable_name>" {
+default = "<default_value>"
+}
+```
 ## Key Commands 
 |Command|Description|
 |-------------|-------------|
